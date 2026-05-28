@@ -1,0 +1,17 @@
+# Ignoruj środowisko wirtualne
+venv/
+__pycache__/
+
+# Ignoruj nagrania audio
+recordings/*.wav
+
+# Ignoruj pliki tymczasowe edytora
+*.save# Ignoruj środowisko wirtualne
+venv/
+__pycache__/
+
+# Ignoruj nagrania audio
+recordings/*.wav
+
+# Ignoruj pliki tymczasowe edytora
+*.save

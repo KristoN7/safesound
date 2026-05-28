@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSound - Panel Administratora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4 mb-5 bg-white rounded">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-primary m-0">🛡️ Panel Administratora SafeSound</h1>
+                <span class="badge bg-warning text-dark fs-6 me-3">🌡️ CPU: {{ cpu_temp }}</span>
+		<a href="/admin" class="btn btn-outline-secondary btn-sm">🔄 Odśwież</a>
+            </div>
+            
+            <div class="row text-center mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="p-3 border rounded bg-light shadow-sm">
+                        <h5 class="text-muted">Zarejestrowane nagrania</h5>
+                        <h2 class="display-4 text-success fw-bold">{{ ilosc_nagran }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="p-3 border rounded bg-light shadow-sm">
+                        <h5 class="text-muted">Zajęte miejsce (WAV)</h5>
+                        <h2 class="display-4 text-info fw-bold">{{ rozmiar_folderu }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="mb-3">Lista próbek audio na Raspberry Pi</h4>
+            <div class="border rounded bg-white mb-4" style="max-height: 250px; overflow-y: auto;">
+		<ul class="list-group list-group-flush">
+                    {% for plik in lista_plikow %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-secondary rounded-pill me-2">WAV</span>
+                                <span class="fw-medium text-break">🎵 {{ plik }}</span>
+                            </div>
+                            
+                            <div class="d-flex align-items-center gap-3">
+                                <audio controls style="height: 35px; outline: none;">
+                                    <source src="/audio/{{ plik }}" type="audio/wav">
+                                    Twój sprzęt nie obsługuje audio.
+                                </audio>
+                          
+				<a href="/audio/{{ plik }}" download class="btn btn-sm btn-outline-success" title="Pobierz plik na dysk">
+        				Pobierz
+    				</a>
+      
+                                <form action="/admin/delete/{{ plik }}" method="POST" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Usuń to nagranie">
+                                        🗑️ Usuń
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-muted text-center py-4">Brak zarejestrowanych nagrań w folderze.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                <span class="text-muted small">Ścieżka systemowa: <code>~/safesound/recordings/</code></span>
+                <form action="/admin/clear" method="POST" onsubmit="return confirm('Czy na pewno chcesz bezpowrotnie usunąć WSZYSTKIE nagrania z dysku Raspberry Pi?');">
+                    <button type="submit" class="btn btn-danger btn-lg px-4">⚠️ Wyczyść historię nagrań</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
