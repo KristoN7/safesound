@@ -1,0 +1,26 @@
+[Unit]
+Description=SafeSound Audio Bridge and WiFi Monitor
+# Czekamy na system audio i sesję użytkownika
+After=network.target sound.target pipewire.service user@1000.service
+
+[Service]
+Type=simple
+User=krzysztof
+Group=krzysztof
+WorkingDirectory=/home/krzysztof/safesound
+# Ścieżki do sesji PipeWire
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+
+# KLUCZOWE ZMIANY:
+# 1. Usuwamy ExecStartPre, bo on BLOKUJE start audio, jeśli nie ma neta.
+# 2. Odpalamy check_wifi.sh asynchronicznie (w tle) przez bash.
+ExecStartPre=/bin/bash -c "/home/krzysztof/safesound/check_wifi.sh &"
+# 3. Odpalamy główny mostek audio jako proces główny usługi.
+ExecStart=/home/krzysztof/safesound/venv/bin/python3 /home/krzysztof/safesound/core.py
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

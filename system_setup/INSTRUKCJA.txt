@@ -1,0 +1,6 @@
+Aby system zadziałał na nowej Malince, należy:
+1. Skopiować plik safesound.service do /etc/systemd/system/
+2. Skopiować konfigurację audio do /etc/asound.conf (lub ~/.asoundrc)
+3. Nadać uprawnienia do skryptu: chmod +x system_setup/check_wifi.sh
+4. Przeładować systemd: sudo systemctl daemon-reload
+5. Uruchomić usługę: sudo systemctl enable --now safesound.service
